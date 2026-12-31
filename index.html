@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta property="og:title" content="بطولة الراوي — التربية الدينية الإسلامية (الصف الثالث)">
+<meta property="og:description" content="مراجعة نهائية تفاعلية شاملة (الفصل الدراسي الأول) — إعداد الأستاذ سعيد فاروق الراوي">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بطولة الراوي - التربية الدينية الإسلامية الصف الثالث - سعيد فاروق الراوي</title>
+<style>
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Cairo", "Segoe UI", "Tahoma", sans-serif;
+    background: linear-gradient(155deg, #172554 0%, #0f172a 55%, #14532d 100%);
+    color: #ffffff;
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+  }
+
+  /* 1. شاشة الإهداء */
+  .sr-ded-screen {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 210;
+    background: linear-gradient(135deg, #1e1b4b 0%, #0f766e 52%, #1d4ed8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: opacity 0.75s ease, visibility 0.75s ease;
+  }
+
+  .sr-ded-screen.hidden-screen {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .sr-ded-sky {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: auto;
+  }
+
+  .sr-floater {
+    position: absolute;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    cursor: pointer;
+    transition: transform 0.25s ease;
+    animation: srDrift 3.8s ease-in-out infinite;
+  }
+
+  .sr-floater:hover {
+    transform: scale(1.28) rotate(-20deg);
+  }
+
+  @keyframes srDrift {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-22px) rotate(-15deg); }
+  }
+
+  .sr-ded-card {
+    position: relative;
+    z-index: 5;
+    width: min(1080px, 92vw);
+    padding: clamp(32px, 4.8vw, 54px);
+    border-radius: 44px;
+    background: rgba(15, 23, 42, 0.92);
+    border: 4px solid #38bdf8;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sr-ded-line1 {
+    margin: 0;
+    font-size: clamp(2rem, 4.1vw, 3.2rem);
+    font-weight: 900;
+    color: #fde047;
+    line-height: 1.35;
+  }
+
+  .sr-ded-line2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3.1vw, 2.4rem);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.38;
+  }
+
+  .sr-ded-line3 {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+    font-weight: 800;
+    color: #bae6fd;
+    line-height: 1.4;
+  }
+
+  /* 2. شاشة انتقال بين الجولات */
+  .sr-trans-screen {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 190;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(120deg, #0f172a 0%, #1e3a8a 50%, #065f46 100%);
+    overflow: hidden;
+  }
+
+  .sr-trans-screen.active {
+    display: flex;
+  }
+
+  .sr-wave-stage {
+    position: relative;
+    width: min(920px, 90vw);
+    height: 220px;
+    border-radius: 36px;
+    border: 4px solid #38bdf8;
+    background: rgba(15, 23, 42, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 36px;
+    overflow: hidden;
+  }
+
+  .sr-wave-item {
+    font-size: clamp(2.8rem, 5vw, 4.4rem);
+    animation: srWaveJump 0.9s ease-in-out infinite alternate;
+  }
+
+  .sr-wave-item:nth-child(2) { animation-delay: 0.18s; }
+  .sr-wave-item:nth-child(3) { animation-delay: 0.36s; }
+  .sr-wave-item:nth-child(4) { animation-delay: 0.54s; }
+
+  @keyframes srWaveJump {
+    0% { transform: translateY(14px) scale(0.95); }
+    100% { transform: translateY(-18px) scale(1.1); }
+  }
+
+  /* 3. ساحة الملعب */
+  .sr-shell {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    padding: 12px 18px;
+  }
+
+  .sr-shell.visible {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sr-board {
+    width: 100%;
+    height: 100%;
+    max-width: 1560px;
+    max-height: 960px;
+    background: rgba(15, 23, 42, 0.94);
+    border: 4px solid rgba(56, 189, 248, 0.72);
+    border-radius: 38px;
+    padding: 14px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 26px 65px rgba(0, 0, 0, 0.65);
+  }
+
+  .sr-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .sr-hud-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .sr-pill {
+    background: rgba(56, 189, 248, 0.16);
+    border: 2.5px solid #38bdf8;
+    color: #bae6fd;
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: clamp(1rem, 1.8vw, 1.45rem);
+    font-weight: 900;
+  }
+
+  .sr-goal-pill {
+    background: rgba(251, 191, 36, 0.16);
+    border: 2.5px solid #fbbf24;
+    color: #fde68a;
+    border-radius: 999px;
+    padding: 6px 20px;
+    font-size: clamp(1rem, 1.8vw, 1.45rem);
+    font-weight: 900;
+  }
+
+  .sr-save-pill {
+    background: rgba(244, 63, 94, 0.18);
+    border: 2.5px solid #fb7185;
+    color: #fecdd3;
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: clamp(1rem, 1.8vw, 1.45rem);
+    font-weight: 900;
+  }
+
+  .sr-pitch {
+    position: relative;
+    flex: 1.42;
+    min-height: 0;
+    width: 100%;
+    border-radius: 32px;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(21, 128, 61, 0.42) 0px,
+        rgba(21, 128, 61, 0.42) 90px,
+        rgba(22, 101, 52, 0.56) 90px,
+        rgba(22, 101, 52, 0.56) 180px
+      );
+    border: 3px solid rgba(134, 239, 172, 0.55);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px 26px 16px;
+  }
+
+  .sr-prompt-box {
+    z-index: 5;
+    align-self: center;
+    max-width: 1240px;
+    padding: 12px 28px;
+    border-radius: 26px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 3.5px solid #fde047;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    text-align: center;
+    font-size: clamp(1.35rem, 2.5vw, 2.05rem);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.45;
+  }
+
+  .sr-field-lane {
+    direction: ltr;
+    position: relative;
+    width: 100%;
+    height: clamp(158px, 24vh, 212px);
+    border-radius: 26px;
+    background: rgba(6, 78, 59, 0.65);
+    border: 3px solid rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 22px 12px;
+  }
+
+  .sr-player-area {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding-left: 8px;
+  }
+
+  .sr-shorts-player {
+    position: relative;
+    width: clamp(82px, 8.5vw, 108px);
+    height: clamp(112px, 15vh, 144px);
+    display: inline-block;
+    transform-origin: bottom center;
+    transition: transform 0.35s ease;
+    z-index: 6;
+  }
+
+  .sr-shorts-player.kick-pose {
+    transform: translateX(18px) rotate(12deg) scale(1.05);
+  }
+
+  .sr-shorts-player.fall-pose {
+    transform: translateY(16px) rotate(-84deg) scale(0.95);
+  }
+
+  .sr-shorts-player svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* الكرة الآن يتم تحريكها بدقة باستخدام JS + getBoundingClientRect لتدخل جوة الشبكة بالضبط */
+  .sr-ball {
+    position: relative;
+    left: 10px;
+    bottom: 6px;
+    font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+    line-height: 1;
+    display: inline-block;
+    transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 6; /* خلف الشباك الأمامية عند الدخول */
+    will-change: transform;
+  }
+
+  .sr-goal-box {
+    position: relative;
+    width: clamp(220px, 24vw, 310px);
+    height: clamp(144px, 20.5vh, 186px);
+    border-radius: 18px 26px 10px 10px;
+    border: 7px solid #ef4444;
+    background: rgba(15, 23, 42, 0.18);
+    box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.16);
+    z-index: 5;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-left: 14px;
+    padding-bottom: 4px;
+    overflow: visible;
+  }
+
+  /* طبقة الشباك الأمامية: تجعل الكرة تبدو داخل الشبكة فعلياً */
+  .sr-goal-net {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px 18px 4px 4px;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.72) 0px,
+        rgba(255, 255, 255, 0.72) 2px,
+        transparent 2px,
+        transparent 18px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.72) 0px,
+        rgba(255, 255, 255, 0.72) 2px,
+        transparent 2px,
+        transparent 18px
+      );
+    z-index: 9;
+    pointer-events: none;
+    transition: transform 0.2s ease;
+  }
+
+  /* اهتزاز الشباك عند دخول الكرة */
+  .sr-goal-box.net-shake .sr-goal-net {
+    animation: srNetShake 0.45s ease;
+  }
+
+  @keyframes srNetShake {
+    0% { transform: scaleX(1) translateX(0); }
+    25% { transform: scaleX(1.06) translateX(8px); }
+    55% { transform: scaleX(0.97) translateX(-4px); }
+    80% { transform: scaleX(1.03) translateX(3px); }
+    100% { transform: scaleX(1) translateX(0); }
+  }
+
+  /* حارس المرمى - يقف أمام خط المرمى خارج الشباك */
+  .sr-goalkeeper {
+    position: absolute;
+    left: clamp(-68px, -6.5vw, -50px);
+    bottom: 2px;
+    width: clamp(78px, 7.8vw, 102px);
+    height: clamp(106px, 14.5vh, 138px);
+    transform-origin: bottom center;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 10;
+    animation: srGkIdle 1.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes srGkIdle {
+    0% { transform: translateY(0) scaleY(1); }
+    100% { transform: translateY(-6px) scaleY(1.03); }
+  }
+
+  .sr-goalkeeper.save-dive {
+    animation: none;
+    transform: translateX(-34px) translateY(-16px) rotate(-22deg) scale(1.06);
+  }
+
+  .sr-goalkeeper.miss-dive {
+    animation: none;
+    transform: translateX(18px) translateY(12px) rotate(72deg) scale(0.95);
+  }
+
+  .sr-goalkeeper svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .sr-save-badge {
+    position: absolute;
+    top: -18px;
+    left: -14px;
+    background: #e11d48;
+    color: #fff;
+    border: 3px solid #fde047;
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+    font-weight: 900;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.2s ease, transform 0.25s ease;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 12;
+  }
+
+  .sr-save-badge.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .sr-choices-row {
+    flex: 0.95;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 1.8vw, 22px);
+  }
+
+  .sr-choice-btn {
+    position: relative;
+    overflow: hidden;
+    flex: 1 1 0;
+    max-width: 365px;
+    height: clamp(106px, 17vh, 160px);
+    padding: 0 14px;
+    border-radius: 28px;
+    border: 4px solid #38bdf8;
+    background: linear-gradient(155deg, #1e293b 0%, #0f172a 100%);
+    box-shadow: 0 8px 0 #090d16, 0 14px 26px rgba(0, 0, 0, 0.45);
+    color: #fde047;
+    font-size: clamp(1.18rem, 2.05vw, 1.8rem);
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.2s ease, border-color 0.25s ease;
+  }
+
+  .sr-choice-btn:hover:not(:disabled) {
+    transform: translateY(-5px) scale(1.02);
+    border-color: #4ade80;
+  }
+
+  .sr-choice-btn:active:not(:disabled) {
+    transform: translateY(3px) scale(0.99);
+  }
+
+  .sr-choice-btn.win-btn {
+    border-color: #4ade80;
+    background: linear-gradient(155deg, #059669 0%, #065f46 100%);
+    color: #ffffff;
+  }
+
+  .sr-choice-btn.err-btn {
+    border-color: #fb7185;
+    background: linear-gradient(155deg, #9f1239 0%, #4c0519 100%);
+    color: #fecdd3;
+  }
+
+  /* صفحة الهدف والرقص */
+  .sr-goal-page {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 225;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #047857 0%, #1e1b4b 60%, #090d16 100%);
+    overflow: hidden;
+  }
+
+  .sr-goal-page.active {
+    display: flex;
+  }
+
+  .sr-goal-stage-card {
+    width: min(860px, 90vw);
+    padding: clamp(36px, 5vw, 60px);
+    border-radius: 46px;
+    background: rgba(15, 23, 42, 0.96);
+    border: 5px solid #fde047;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.78);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .sr-goal-text {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    color: #fde047;
+  }
+
+  .sr-dancer-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(22px, 4vw, 48px);
+  }
+
+  .sr-dancer-hero {
+    font-size: clamp(5.6rem, 10vw, 8.8rem);
+    display: inline-block;
+    animation: srDanceMoves 0.65s ease-in-out infinite alternate;
+  }
+
+  .sr-dancer-ball {
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    display: inline-block;
+    animation: srHopBall 0.65s ease-in-out infinite alternate;
+  }
+
+  @keyframes srDanceMoves {
+    0% { transform: translateY(0) rotate(-14deg) scale(1); }
+    50% { transform: translateY(-22px) rotate(14deg) scale(1.12); }
+    100% { transform: translateY(-6px) rotate(-10deg) scale(1.06); }
+  }
+
+  @keyframes srHopBall {
+    0% { transform: translateY(14px) rotate(0deg); }
+    100% { transform: translateY(-24px) rotate(180deg); }
+  }
+
+  /* شاشة البكاء عند الصد مرتين */
+  .sr-cry-modal {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 220;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, rgba(127, 29, 29, 0.92) 0%, rgba(15, 23, 42, 0.98) 100%);
+  }
+
+  .sr-cry-modal.active {
+    display: flex;
+  }
+
+  .sr-cry-card {
+    width: min(740px, 88vw);
+    padding: clamp(32px, 5vw, 52px);
+    border-radius: 42px;
+    background: rgba(30, 41, 59, 0.98);
+    border: 5px solid #fb7185;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .sr-cry-emoji {
+    font-size: clamp(5.5rem, 11vw, 8.8rem);
+    animation: srCryShake 0.55s ease-in-out infinite;
+  }
+
+  .sr-cry-msg {
+    font-size: clamp(1.35rem, 2.6vw, 2rem);
+    font-weight: 900;
+    color: #fecdd3;
+    line-height: 1.45;
+  }
+
+  @keyframes srCryShake {
+    0%, 100% { transform: rotate(-7deg) scale(1); }
+    50% { transform: rotate(7deg) scale(1.12); }
+  }
+
+  .sr-fly-heart {
+    position: fixed;
+    bottom: -60px;
+    pointer-events: none;
+    z-index: 235;
+    animation: srFlyHeart linear forwards;
+  }
+
+  @keyframes srFlyHeart {
+    0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-118vh) scale(1.25) rotate(260deg); opacity: 0; }
+  }
+
+  @media (max-width: 720px) {
+    .sr-board { padding: 10px 12px 14px; border-radius: 24px; }
+    .sr-pitch { padding: 10px 12px; }
+    .sr-field-lane { height: 150px; padding: 0 12px 8px; }
+    .sr-goal-box { width: 155px; height: 120px; border-width: 5px; }
+    .sr-goalkeeper { width: 64px; height: 86px; left: -42px; }
+    .sr-shorts-player { width: 68px; height: 92px; }
+    .sr-choices-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-content: center;
+    }
+    .sr-choice-btn {
+      max-width: none;
+      height: 78px;
+      border-radius: 20px;
+      font-size: 1.05rem;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+  <!-- 1. شاشة الإهداء -->
+  <div class="sr-ded-screen" id="srDedScreen">
+    <div class="sr-ded-sky" id="srDedSky"></div>
+    <div class="sr-ded-card">
+      <p class="sr-ded-line1">بطولة الراوي — التربية الدينية الإسلامية الصف الثالث</p>
+      <p class="sr-ded-line2">إعداد ومراجعة: الأستاذ سعيد فاروق الراوي</p>
+      <p class="sr-ded-line3">منظومة الراوي الرقمية — سلسلة الراوي التعليمية (الفصل الدراسي الأول)</p>
+      <button type="button" id="srStartBtn" style="margin-top:12px; align-self:center; padding:14px 40px; border-radius:999px; background:linear-gradient(135deg,#22c55e,#16a34a); color:#fff; font-size:clamp(1.15rem,2.2vw,1.6rem); font-weight:900; border:3px solid #fde047; box-shadow:0 10px 24px rgba(0,0,0,0.45); cursor:pointer;">🚀 ابدأ البطولة الآن</button>
+    </div>
+  </div>
+
+  <!-- 2. شاشة انتقال بين الجولات -->
+  <div class="sr-trans-screen" id="srTransScreen" aria-hidden="true">
+    <div class="sr-wave-stage">
+      <span class="sr-wave-item">🧤</span>
+      <span class="sr-wave-item">⚽</span>
+      <span class="sr-wave-item">🥅</span>
+      <span class="sr-wave-item">🏆</span>
+    </div>
+  </div>
+
+  <!-- 3. الملعب -->
+  <main class="sr-shell" id="srShell">
+    <div class="sr-board">
+      <div class="sr-hud">
+        <div class="sr-hud-group">
+          <div class="sr-pill" id="srRoundPill">سؤال 1 / 72</div>
+          <div class="sr-save-pill" id="srSavePill">🧤 تصدي: 0</div>
+        </div>
+        <div class="sr-goal-pill" id="srGoalPill">🥅 أهداف: 0</div>
+      </div>
+
+      <div class="sr-pitch">
+        <div class="sr-prompt-box" id="srPromptBox"></div>
+        <div class="sr-field-lane" id="srFieldLane">
+          <div class="sr-player-area">
+            <div class="sr-shorts-player" id="srPlayer">
+              <svg viewBox="0 0 110 140" aria-hidden="true">
+                <circle cx="52" cy="24" r="15" fill="#fde68a" stroke="#1e293b" stroke-width="3"/>
+                <circle cx="57" cy="22" r="2.3" fill="#0f172a"/>
+                <path d="M53 30 Q57 34 61 30" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M34 42 L70 42 L75 72 L29 72 Z" fill="#2563eb" stroke="#0f172a" stroke-width="3"/>
+                <path d="M34 46 L18 64" stroke="#fde68a" stroke-width="8" stroke-linecap="round"/>
+                <path d="M31 72 L73 72 L76 98 L55 98 L52 84 L49 98 L28 98 Z" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+                <path d="M40 98 L34 128" stroke="#fde68a" stroke-width="8" stroke-linecap="round"/>
+                <ellipse cx="32" cy="132" rx="9" ry="5" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/>
+                <path d="M63 98 L77 124" stroke="#fde68a" stroke-width="8.5" stroke-linecap="round"/>
+                <ellipse cx="83" cy="127" rx="11" ry="5.5" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div class="sr-ball" id="srBall">⚽</div>
+          </div>
+
+          <div class="sr-goal-box" id="srGoalBox">
+            <div class="sr-goal-net"></div>
+            <div class="sr-save-badge" id="srSaveBadge">🧤</div>
+            <div class="sr-goalkeeper" id="srGoalkeeper">
+              <svg viewBox="0 0 110 140" aria-hidden="true">
+                <circle cx="55" cy="24" r="15" fill="#fde68a" stroke="#1e293b" stroke-width="3"/>
+                <circle cx="49" cy="22" r="2.3" fill="#0f172a"/>
+                <circle cx="58" cy="22" r="2.3" fill="#0f172a"/>
+                <path d="M49 30 Q54 27 59 30" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M34 42 L76 42 L80 74 L30 74 Z" fill="#10b981" stroke="#0f172a" stroke-width="3"/>
+                <text x="55" y="64" text-anchor="middle" fill="#0f172a" font-size="18" font-weight="900">1</text>
+                <path d="M34 48 L12 36" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="10" cy="34" r="8" fill="#f97316" stroke="#0f172a" stroke-width="2.5"/>
+                <path d="M76 48 L96 36" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="98" cy="34" r="8" fill="#f97316" stroke="#0f172a" stroke-width="2.5"/>
+                <path d="M33 74 L77 74 L80 99 L58 99 L55 86 L52 99 L30 99 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+                <path d="M42 99 L38 128" stroke="#fde68a" stroke-width="8" stroke-linecap="round"/>
+                <ellipse cx="36" cy="132" rx="9" ry="5" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/>
+                <path d="M68 99 L72 128" stroke="#fde68a" stroke-width="8" stroke-linecap="round"/>
+                <ellipse cx="74" cy="132" rx="9" ry="5" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sr-choices-row" id="srChoicesRow"></div>
+    </div>
+  </main>
+
+  <!-- صفحة مستقلة للهدف والرقص -->
+  <div class="sr-goal-page" id="srGoalPage" aria-hidden="true">
+    <div class="sr-goal-stage-card">
+      <div class="sr-goal-text">🎉 جوووول! إجابة ممتازة 🎉</div>
+      <div class="sr-dancer-row">
+        <span class="sr-dancer-ball">⚽</span>
+        <span class="sr-dancer-hero">🏆</span>
+        <span class="sr-dancer-ball">🥅</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- شاشة البكاء عند الصد مرتين -->
+  <div class="sr-cry-modal" id="srCryModal" aria-hidden="true">
+    <div class="sr-cry-card">
+      <div class="sr-cry-emoji">🧤</div>
+      <div class="sr-cry-msg" id="srCryMsg">صدّها الحارس!</div>
+    </div>
+  </div>
+
+<script>
+  (function () {
+    /* المراجعة الكاملة لمذكرة التربية الدينية الإسلامية - الصف الأول الابتدائي (72 سؤالاً) */
+    const BANK = [
+      {
+            "prompt": "سورة الغاشية: «وُجُوهٌ يَوْمَئِذٍ ..........»",
+            "answer": "خَاشِعَةٌ",
+            "choices": [
+                  "خَاشِعَةٌ",
+                  "نَّاصِبَةٌ",
+                  "نَّاعِمَةٌ",
+                  "سُطِحَتْ"
+            ]
+      },
+      {
+            "prompt": "سورة الغاشية: «عَامِلَةٌ ..........»",
+            "answer": "نَّاصِبَةٌ",
+            "choices": [
+                  "نَّاصِبَةٌ",
+                  "خَاشِعَةٌ",
+                  "نَّاعِمَةٌ",
+                  "إِيَابَهُمْ"
+            ]
+      },
+      {
+            "prompt": "سورة الغاشية: «وُجُوهٌ يَوْمَئِذٍ ..........»",
+            "answer": "نَّاعِمَةٌ",
+            "choices": [
+                  "نَّاعِمَةٌ",
+                  "خَاشِعَةٌ",
+                  "نَّاصِبَةٌ",
+                  "سُطِحَتْ"
+            ]
+      },
+      {
+            "prompt": "سورة الغاشية: «لَّيْسَ لَهُمْ طَعَامٌ إِلَّا مِن ..........»",
+            "answer": "ضَرِيعٍ",
+            "choices": [
+                  "ضَرِيعٍ",
+                  "نَّاصِبَةٌ",
+                  "سُطِحَتْ",
+                  "إِيَابَهُمْ"
+            ]
+      },
+      {
+            "prompt": "سورة الغاشية: «وَإِلَى الْأَرْضِ كَيْفَ ..........»",
+            "answer": "سُطِحَتْ",
+            "choices": [
+                  "سُطِحَتْ",
+                  "إِيَابَهُمْ",
+                  "خَاشِعَةٌ",
+                  "ضَرِيعٍ"
+            ]
+      },
+      {
+            "prompt": "سورة الغاشية: «إِنَّ إِلَيْنَا ..........»",
+            "answer": "إِيَابَهُمْ",
+            "choices": [
+                  "إِيَابَهُمْ",
+                  "سُطِحَتْ",
+                  "نَّاعِمَةٌ",
+                  "ضَرِيعٍ"
+            ]
+      },
+      {
+            "prompt": "سورة الأعلى: «الَّذِي خَلَقَ ..........»",
+            "answer": "فَسَوَّىٰ",
+            "choices": [
+                  "فَسَوَّىٰ",
+                  "الْمَرْعَىٰ",
+                  "غُثَاءً",
+                  "تَزَكَّىٰ"
+            ]
+      },
+      {
+            "prompt": "سورة الأعلى: «وَالَّذِي أَخْرَجَ ..........»",
+            "answer": "الْمَرْعَىٰ",
+            "choices": [
+                  "الْمَرْعَىٰ",
+                  "فَسَوَّىٰ",
+                  "الْأَشْقَىٰ",
+                  "تُؤْثِرُونَ"
+            ]
+      },
+      {
+            "prompt": "سورة الأعلى: «فَجَعَلَهُ .......... أَحْوَىٰ»",
+            "answer": "غُثَاءً",
+            "choices": [
+                  "غُثَاءً",
+                  "الْمَرْعَىٰ",
+                  "تَزَكَّىٰ",
+                  "تُؤْثِرُونَ"
+            ]
+      },
+      {
+            "prompt": "سورة الأعلى: «وَيَتَجَنَّبُهَا ..........»",
+            "answer": "الْأَشْقَىٰ",
+            "choices": [
+                  "الْأَشْقَىٰ",
+                  "تَزَكَّىٰ",
+                  "غُثَاءً",
+                  "فَسَوَّىٰ"
+            ]
+      },
+      {
+            "prompt": "سورة الأعلى: «قَدْ أَفْلَحَ مَن ..........»",
+            "answer": "تَزَكَّىٰ",
+            "choices": [
+                  "تَزَكَّىٰ",
+                  "الْأَشْقَىٰ",
+                  "تُؤْثِرُونَ",
+                  "الْمَرْعَىٰ"
+            ]
+      },
+      {
+            "prompt": "سورة الأعلى: «بَلْ .......... الْحَيَاةَ الدُّنْيَا»",
+            "answer": "تُؤْثِرُونَ",
+            "choices": [
+                  "تُؤْثِرُونَ",
+                  "تَزَكَّىٰ",
+                  "غُثَاءً",
+                  "فَسَوَّىٰ"
+            ]
+      },
+      {
+            "prompt": "سورة الطارق: «النَّجْمُ ..........»",
+            "answer": "الثَّاقِبُ",
+            "choices": [
+                  "الثَّاقِبُ",
+                  "حَافِظٌ",
+                  "السَّرَائِرُ",
+                  "الرَّجْعِ"
+            ]
+      },
+      {
+            "prompt": "سورة الطارق: «إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا ..........»",
+            "answer": "حَافِظٌ",
+            "choices": [
+                  "حَافِظٌ",
+                  "الثَّاقِبُ",
+                  "الصَّدْعِ",
+                  "رُوَيْدًا"
+            ]
+      },
+      {
+            "prompt": "سورة الطارق: «يَوْمَ تُبْلَى ..........»",
+            "answer": "السَّرَائِرُ",
+            "choices": [
+                  "السَّرَائِرُ",
+                  "الرَّجْعِ",
+                  "الصَّدْعِ",
+                  "حَافِظٌ"
+            ]
+      },
+      {
+            "prompt": "سورة الطارق: «وَالسَّمَاءِ ذَاتِ ..........»",
+            "answer": "الرَّجْعِ",
+            "choices": [
+                  "الرَّجْعِ",
+                  "الصَّدْعِ",
+                  "السَّرَائِرُ",
+                  "رُوَيْدًا"
+            ]
+      },
+      {
+            "prompt": "سورة الطارق: «وَالْأَرْضِ ذَاتِ ..........»",
+            "answer": "الصَّدْعِ",
+            "choices": [
+                  "الصَّدْعِ",
+                  "الرَّجْعِ",
+                  "الثَّاقِبُ",
+                  "رُوَيْدًا"
+            ]
+      },
+      {
+            "prompt": "سورة الطارق: «فَمَهِّلِ الْكَافِرِينَ أَمْهِلْهُمْ ..........»",
+            "answer": "رُوَيْدًا",
+            "choices": [
+                  "رُوَيْدًا",
+                  "الصَّدْعِ",
+                  "الرَّجْعِ",
+                  "حَافِظٌ"
+            ]
+      },
+      {
+            "prompt": "معنى (الْغَاشِيَةِ):",
+            "answer": "القيامة تعم الناس بأهوالها",
+            "choices": [
+                  "القيامة تعم الناس بأهوالها",
+                  "ذليلة خاضعة",
+                  "تعبة من العذاب",
+                  "وسائد"
+            ]
+      },
+      {
+            "prompt": "معنى (خَاشِعَةٌ):",
+            "answer": "ذليلة خاضعة",
+            "choices": [
+                  "ذليلة خاضعة",
+                  "تعبة من العذاب",
+                  "بمتسلط",
+                  "رجوعهم بعد الموت"
+            ]
+      },
+      {
+            "prompt": "معنى (نَّاصِبَةٌ):",
+            "answer": "تعبة من العذاب",
+            "choices": [
+                  "تعبة من العذاب",
+                  "ذليلة خاضعة",
+                  "وسائد",
+                  "الجمال"
+            ]
+      },
+      {
+            "prompt": "معنى (ضَرِيعٍ):",
+            "answer": "شيء في النار كالشوك",
+            "choices": [
+                  "شيء في النار كالشوك",
+                  "وسائد",
+                  "بسطت ومهدت",
+                  "الجمال"
+            ]
+      },
+      {
+            "prompt": "معنى (نَمَارِقُ):",
+            "answer": "وسائد",
+            "choices": [
+                  "وسائد",
+                  "بمتسلط",
+                  "الجمال",
+                  "رجوعهم بعد الموت"
+            ]
+      },
+      {
+            "prompt": "معنى (بِمُصَيْطِرٍ):",
+            "answer": "بمتسلط",
+            "choices": [
+                  "بمتسلط",
+                  "وسائد",
+                  "ذليلة خاضعة",
+                  "بسطت ومهدت"
+            ]
+      },
+      {
+            "prompt": "معنى (سُطِحَتْ):",
+            "answer": "بسطت ومهدت",
+            "choices": [
+                  "بسطت ومهدت",
+                  "رجوعهم بعد الموت",
+                  "الجمال",
+                  "وسائد"
+            ]
+      },
+      {
+            "prompt": "معنى (إِيَابَهُمْ):",
+            "answer": "رجوعهم بعد الموت",
+            "choices": [
+                  "رجوعهم بعد الموت",
+                  "بسطت ومهدت",
+                  "الجمال",
+                  "تعبة من العذاب"
+            ]
+      },
+      {
+            "prompt": "معنى (فَسَوَّىٰ):",
+            "answer": "أتقن خلقه",
+            "choices": [
+                  "أتقن خلقه",
+                  "النبات الذي ترعاه الحيوانات",
+                  "أسود بعد الخضرة",
+                  "فاز"
+            ]
+      },
+      {
+            "prompt": "معنى (الْمَرْعَىٰ):",
+            "answer": "النبات الذي ترعاه الحيوانات",
+            "choices": [
+                  "النبات الذي ترعاه الحيوانات",
+                  "أتقن خلقه",
+                  "طهر نفسه من المعاصي",
+                  "تفضلون"
+            ]
+      },
+      {
+            "prompt": "معنى (أَحْوَىٰ):",
+            "answer": "أسود بعد الخضرة",
+            "choices": [
+                  "أسود بعد الخضرة",
+                  "فاز",
+                  "أتقن خلقه",
+                  "تفضلون"
+            ]
+      },
+      {
+            "prompt": "معنى (تَزَكَّىٰ):",
+            "answer": "طهر نفسه من المعاصي",
+            "choices": [
+                  "طهر نفسه من المعاصي",
+                  "فاز",
+                  "تفضلون",
+                  "أتقن خلقه"
+            ]
+      },
+      {
+            "prompt": "معنى (تُؤْثِرُونَ):",
+            "answer": "تفضلون",
+            "choices": [
+                  "تفضلون",
+                  "فاز",
+                  "طهر نفسه من المعاصي",
+                  "أسود بعد الخضرة"
+            ]
+      },
+      {
+            "prompt": "معنى (الطَّارِقِ):",
+            "answer": "نجم يضيء في الليل",
+            "choices": [
+                  "نجم يضيء في الليل",
+                  "المضيء المتوهج",
+                  "الظهر",
+                  "المطر"
+            ]
+      },
+      {
+            "prompt": "معنى (الصُّلْبِ):",
+            "answer": "الظهر",
+            "choices": [
+                  "الظهر",
+                  "عظام الصدر",
+                  "المطر",
+                  "قليلاً"
+            ]
+      },
+      {
+            "prompt": "معنى (التَّرَائِبِ):",
+            "answer": "عظام الصدر",
+            "choices": [
+                  "عظام الصدر",
+                  "الظهر",
+                  "شق في الأرض",
+                  "قليلاً"
+            ]
+      },
+      {
+            "prompt": "معنى (الرَّجْعِ):",
+            "answer": "المطر",
+            "choices": [
+                  "المطر",
+                  "شق في الأرض",
+                  "قليلاً",
+                  "الظهر"
+            ]
+      },
+      {
+            "prompt": "معنى (الصَّدْعِ):",
+            "answer": "شق في الأرض يخرج منه النبات",
+            "choices": [
+                  "شق في الأرض يخرج منه النبات",
+                  "المطر",
+                  "قليلاً",
+                  "عظام الصدر"
+            ]
+      },
+      {
+            "prompt": "أركان الإيمان: «... وَتُؤْمِنَ بِ.......... خَيْرِهِ وَشَرِّهِ»",
+            "answer": "وَالْقَدَرِ",
+            "choices": [
+                  "وَالْقَدَرِ",
+                  "خَمْسٍ",
+                  "الصَّلَاةِ",
+                  "يُحِبُّ"
+            ]
+      },
+      {
+            "prompt": "أركان الإسلام: «بُنِيَ الْإِسْلَامُ عَلَى ..........»",
+            "answer": "خَمْسٍ",
+            "choices": [
+                  "خَمْسٍ",
+                  "وَالْقَدَرِ",
+                  "أَصْلَابِهِمْ",
+                  "خَلِيلِهِ"
+            ]
+      },
+      {
+            "prompt": "رحمة النبي ﷺ: «بَلْ أَرْجُو أَنْ يُخْرِجَ اللَّهُ مِنْ .......... مَنْ يَعْبُدُهُ»",
+            "answer": "أَصْلَابِهِمْ",
+            "choices": [
+                  "أَصْلَابِهِمْ",
+                  "خَمْسٍ",
+                  "الصَّلَاةِ",
+                  "خَلِيلِهِ"
+            ]
+      },
+      {
+            "prompt": "المحبة والأخوة: «لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى .......... لِأَخِيهِ»",
+            "answer": "يُحِبُّ",
+            "choices": [
+                  "يُحِبُّ",
+                  "خَلِيلِهِ",
+                  "وَالْقَدَرِ",
+                  "أَصْلَابِهِمْ"
+            ]
+      },
+      {
+            "prompt": "حسن اختيار الصديق: «الْمَرْءُ عَلَى دِينِ ..........»",
+            "answer": "خَلِيلِهِ",
+            "choices": [
+                  "خَلِيلِهِ",
+                  "يُحِبُّ",
+                  "خَمْسٍ",
+                  "الصَّلَاةِ"
+            ]
+      },
+      {
+            "prompt": "عدد أركان الإيمان:",
+            "answer": "ستة",
+            "choices": [
+                  "ستة",
+                  "خمسة",
+                  "سبعة"
+            ]
+      },
+      {
+            "prompt": "عدد أركان الإسلام:",
+            "answer": "خمسة",
+            "choices": [
+                  "خمسة",
+                  "أربعة",
+                  "ستة"
+            ]
+      },
+      {
+            "prompt": "الغاشية اسم من أسماء يوم:",
+            "answer": "القيامة",
+            "choices": [
+                  "القيامة",
+                  "الجنة",
+                  "النار"
+            ]
+      },
+      {
+            "prompt": "معنى «نمارق»:",
+            "answer": "وسائد",
+            "choices": [
+                  "وسائد",
+                  "بسط",
+                  "أكواب"
+            ]
+      },
+      {
+            "prompt": "وقت صلاة الجمعة هو وقت صلاة:",
+            "answer": "الظهر",
+            "choices": [
+                  "الظهر",
+                  "العصر",
+                  "الفجر"
+            ]
+      },
+      {
+            "prompt": "خطبة الجمعة تكون:",
+            "answer": "قبل الصلاة",
+            "choices": [
+                  "قبل الصلاة",
+                  "بعد الصلاة"
+            ]
+      },
+      {
+            "prompt": "سُمِّي العام العاشر من البعثة بـ:",
+            "answer": "عام الحزن",
+            "choices": [
+                  "عام الحزن",
+                  "عام الفيل",
+                  "عام الهجرة"
+            ]
+      },
+      {
+            "prompt": "تولى نبي الله زكريا عليه السلام كفالة السيدة:",
+            "answer": "مريم",
+            "choices": [
+                  "مريم",
+                  "خديجة"
+            ]
+      },
+      {
+            "prompt": "بدأت سورة الأعلى بـ:",
+            "answer": "التسبيح",
+            "choices": [
+                  "التسبيح",
+                  "الصوم",
+                  "الصلاة"
+            ]
+      },
+      {
+            "prompt": "حكم صلاة العيدين:",
+            "answer": "سنة مؤكدة",
+            "choices": [
+                  "سنة مؤكدة",
+                  "فرض عين"
+            ]
+      },
+      {
+            "prompt": "تأتي خطبة العيد:",
+            "answer": "بعد الصلاة",
+            "choices": [
+                  "بعد الصلاة",
+                  "قبل الصلاة"
+            ]
+      },
+      {
+            "prompt": "يأتي عيد الفطر في أول أيام شهر:",
+            "answer": "شوال",
+            "choices": [
+                  "شوال",
+                  "شعبان",
+                  "رمضان"
+            ]
+      },
+      {
+            "prompt": "القبيلة التي تسكن الطائف هي قبيلة:",
+            "answer": "ثقيف",
+            "choices": [
+                  "ثقيف",
+                  "قريش",
+                  "مدين"
+            ]
+      },
+      {
+            "prompt": "من معجزات سيدنا عيسى عليه السلام:",
+            "answer": "كلاهما صواب",
+            "choices": [
+                  "كلاهما صواب",
+                  "شفاء المرضى",
+                  "إحياء الموتى"
+            ]
+      },
+      {
+            "prompt": "الكتاب الذي أنزل على سيدنا عيسى عليه السلام:",
+            "answer": "الإنجيل",
+            "choices": [
+                  "الإنجيل",
+                  "التوراة"
+            ]
+      },
+      {
+            "prompt": "معنى «الطارق»:",
+            "answer": "النجم الذي يضيء ليلاً",
+            "choices": [
+                  "النجم الذي يضيء ليلاً",
+                  "الشمس",
+                  "القمر"
+            ]
+      },
+      {
+            "prompt": "عدد آيات سورة الطارق:",
+            "answer": "17 آية",
+            "choices": [
+                  "17 آية",
+                  "19 آية"
+            ]
+      },
+      {
+            "prompt": "من شروط صحة الصلاة:",
+            "answer": "كل ما سبق",
+            "choices": [
+                  "كل ما سبق",
+                  "ستر العورة",
+                  "دخول الوقت",
+                  "الطهارة"
+            ]
+      },
+      {
+            "prompt": "فرض الله الصلاة على المسلمين أثناء رحلة:",
+            "answer": "الإسراء والمعراج",
+            "choices": [
+                  "الإسراء والمعراج",
+                  "الهجرة",
+                  "الطائف"
+            ]
+      },
+      {
+            "prompt": "لقب أبو بكر بـ:",
+            "answer": "الصديق",
+            "choices": [
+                  "الصديق",
+                  "الفاروق",
+                  "ذي النورين"
+            ]
+      },
+      {
+            "prompt": "الصداقة الحقيقية تقوم على:",
+            "answer": "الحب الصادق والتعاون",
+            "choices": [
+                  "الحب الصادق والتعاون",
+                  "المصلحة والمنفعة",
+                  "التسلية فقط"
+            ]
+      },
+      {
+            "prompt": "صح أم خطأ: المؤمن يؤمن بالقدر خيره فقط.",
+            "answer": "خطأ",
+            "choices": [
+                  "خطأ",
+                  "صح"
+            ]
+      },
+      {
+            "prompt": "صح أم خطأ: من آداب يوم الجمعة الاغتسال والتطيب وقراءة الكهف.",
+            "answer": "صح",
+            "choices": [
+                  "صح",
+                  "خطأ"
+            ]
+      },
+      {
+            "prompt": "صح أم خطأ: دعا النبي ﷺ على أهل الطائف بالهلاك.",
+            "answer": "خطأ",
+            "choices": [
+                  "خطأ",
+                  "صح"
+            ]
+      },
+      {
+            "prompt": "صح أم خطأ: الإسراء هو السير ليلاً من المسجد الحرام إلى الأقصى.",
+            "answer": "صح",
+            "choices": [
+                  "صح",
+                  "خطأ"
+            ]
+      },
+      {
+            "prompt": "صح أم خطأ: صلاة العيدين تسبق بأذان وإقامة كالجمعة.",
+            "answer": "خطأ",
+            "choices": [
+                  "خطأ",
+                  "صح"
+            ]
+      },
+      {
+            "prompt": "صح أم خطأ: نطق سيدنا عيسى عليه السلام في المهد.",
+            "answer": "صح",
+            "choices": [
+                  "صح",
+                  "خطأ"
+            ]
+      },
+      {
+            "prompt": "صح أم خطأ: عورة المرأة في الصلاة كل جسدها ما عدا الوجه والكفين.",
+            "answer": "صح",
+            "choices": [
+                  "صح",
+                  "خطأ"
+            ]
+      },
+      {
+            "prompt": "صح أم خطأ: من صفات الصديق الصالح السخرية من صديقه.",
+            "answer": "خطأ",
+            "choices": [
+                  "خطأ",
+                  "صح"
+            ]
+      },
+      {
+            "prompt": "الفرق بين الإسلام والإيمان:",
+            "answer": "الإسلام أركان خمسة والإيمان تصديق بأركانه الستة",
+            "choices": [
+                  "الإسلام أركان خمسة والإيمان تصديق بأركانه الستة",
+                  "لا فرق بينهما",
+                  "الإيمان صلاة فقط"
+            ]
+      }
+];
+
+    let deck = [];
+    let ptr = 0;
+    let goals = 0;
+    let saves = 0;
+    let current = null;
+    let wrongs = 0;
+    let locked = false;
+    let audioCtx = null;
+
+    const dedScreen = document.getElementById("srDedScreen");
+    const dedSky = document.getElementById("srDedSky");
+    const transScreen = document.getElementById("srTransScreen");
+    const shell = document.getElementById("srShell");
+    const roundPill = document.getElementById("srRoundPill");
+    const goalPill = document.getElementById("srGoalPill");
+    const savePill = document.getElementById("srSavePill");
+    const promptBox = document.getElementById("srPromptBox");
+    const playerEl = document.getElementById("srPlayer");
+    const goalBox = document.getElementById("srGoalBox");
+    const goalkeeperEl = document.getElementById("srGoalkeeper");
+    const saveBadge = document.getElementById("srSaveBadge");
+    const ballEl = document.getElementById("srBall");
+    const choicesRow = document.getElementById("srChoicesRow");
+    const goalPage = document.getElementById("srGoalPage");
+    const cryModal = document.getElementById("srCryModal");
+    const cryMsg = document.getElementById("srCryMsg");
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function refillDeck() {
+      deck = shuffle(BANK);
+      ptr = 0;
+    }
+
+    function nextCard() {
+      if (deck.length === 0) refillDeck();
+      const item = deck[ptr];
+      ptr++;
+      roundPill.textContent = `سؤال ${ptr} / ${deck.length}`;
+      if (ptr >= deck.length) {
+        refillDeck();
+        showTransition();
+      }
+      return {
+        prompt: item.prompt,
+        answer: item.answer,
+        choices: shuffle(item.choices)
+      };
+    }
+
+    function ensureAudio() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
+      } catch (e) {}
+      return audioCtx;
+    }
+
+    function playTone(freq, dur, delay, vol, type) {
+      try {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const t = ctx.currentTime + (delay || 0);
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type || "triangle";
+        osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(vol || 0.04, t + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.2));
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + (dur || 0.2) + 0.02);
+      } catch (e) {}
+    }
+
+    function playGoalCheer() {
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (n, i) {
+        playTone(n, 0.16, i * 0.08, 0.042);
+      });
+    }
+
+    function playSaveSound() {
+      playTone(220, 0.12, 0, 0.05, "sawtooth");
+      playTone(165, 0.18, 0.1, 0.04, "triangle");
+    }
+
+    function playCry() {
+      playTone(330, 0.22, 0, 0.04);
+      playTone(246.94, 0.3, 0.18, 0.04);
+    }
+
+    function flyHearts() {
+      const hearts = ["❤️", "⭐", "🎉", "🏆", "⚽"];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement("div");
+        el.className = "sr-fly-heart";
+        el.textContent = hearts[i % hearts.length];
+        el.style.left = (Math.random() * 94) + "vw";
+        el.style.fontSize = (28 + Math.random() * 32) + "px";
+        el.style.animationDuration = (1.5 + Math.random() * 1.1) + "s";
+        el.style.animationDelay = (Math.random() * 0.3) + "s";
+        document.body.appendChild(el);
+        setTimeout(function () {
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }, 3000);
+      }
+    }
+
+    function showTransition() {
+      transScreen.classList.add("active");
+      transScreen.setAttribute("aria-hidden", "false");
+      setTimeout(function () {
+        transScreen.classList.remove("active");
+        transScreen.setAttribute("aria-hidden", "true");
+      }, 1250);
+    }
+
+    function openDancingGoalPage() {
+      goalPage.classList.add("active");
+      goalPage.setAttribute("aria-hidden", "false");
+      playGoalCheer();
+      flyHearts();
+
+      setTimeout(function () {
+        goalPage.classList.remove("active");
+        goalPage.setAttribute("aria-hidden", "true");
+        current = nextCard();
+        wrongs = 0;
+        locked = false;
+        renderTurn();
+      }, 1650);
+    }
+
+    function buildInteractiveDedSky() {
+      if (!dedSky) return;
+      dedSky.innerHTML = "";
+      const icons = ["⭐", "⚽", "🧤", "🏆"];
+      for (let i = 0; i < 12; i++) {
+        const b = document.createElement("div");
+        b.className = "sr-floater";
+        b.textContent = icons[i % icons.length];
+        b.style.left = ((i * 21) % 90 + 4) + "vw";
+        b.style.top = ((i * 23) % 82 + 6) + "vh";
+        b.style.animationDelay = (i % 4) * 0.45 + "s";
+        b.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          b.style.transform = "scale(1.45) rotate(-180deg)";
+          playTone(783.99, 0.14, 0, 0.03);
+        });
+        dedSky.appendChild(b);
+      }
+    }
+
+    /* حساب المسافة الدقيقة لتسديد الكرة داخل الشباك أو على يد الحارس */
+    function kickBallToTarget(mode) {
+      ballEl.style.transform = "none";
+      const ballRect = ballEl.getBoundingClientRect();
+      const goalRect = goalBox.getBoundingClientRect();
+
+      if (mode === "goal") {
+        // داخل عمق الشباك (68% من عرض المرمى)
+        const targetX = goalRect.left + goalRect.width * 0.68 - (ballRect.left + ballRect.width / 2);
+        const targetY = goalRect.top + goalRect.height * 0.42 - (ballRect.top + ballRect.height / 2);
+        ballEl.style.transform = `translate(${targetX}px, ${targetY}px) rotate(720deg) scale(0.92)`;
+      } else if (mode === "save") {
+        // أمام المرمى عند يد الحارس الواقف بالخارج
+        const targetX = goalRect.left - 58 - (ballRect.left + ballRect.width / 2);
+        const targetY = goalRect.top + goalRect.height * 0.52 - (ballRect.top + ballRect.height / 2);
+        ballEl.style.transform = `translate(${targetX}px, ${targetY}px) rotate(540deg)`;
+      } else if (mode === "rebound") {
+        // ارتداد للخلف بعد التصدي
+        const targetX = (goalRect.left - ballRect.left) * 0.62;
+        ballEl.style.transform = `translate(${targetX}px, 8px) rotate(-260deg)`;
+      }
+    }
+
+    function resetPoses() {
+      playerEl.classList.remove("kick-pose", "fall-pose");
+      goalkeeperEl.classList.remove("save-dive", "miss-dive");
+      goalBox.classList.remove("net-shake");
+      saveBadge.classList.remove("show");
+      ballEl.style.transition = "none";
+      ballEl.style.transform = "none";
+      void ballEl.offsetWidth;
+      ballEl.style.transition = "transform 0.62s cubic-bezier(0.22, 1, 0.36, 1)";
+    }
+
+    function renderTurn() {
+      resetPoses();
+      promptBox.textContent = current.prompt;
+      choicesRow.innerHTML = "";
+
+      current.choices.forEach(function (ch) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sr-choice-btn";
+
+        const label = document.createElement("span");
+        label.textContent = ch;
+        btn.appendChild(label);
+
+        btn.addEventListener("click", function () {
+          if (locked || btn.disabled) return;
+
+          if (ch === current.answer) {
+            locked = true;
+            btn.classList.add("win-btn");
+            choicesRow.querySelectorAll(".sr-choice-btn").forEach(function (x) {
+              x.disabled = true;
+            });
+
+            playerEl.classList.add("kick-pose");
+            goalkeeperEl.classList.add("miss-dive");
+            kickBallToTarget("goal");
+
+            // هزة الشباك لحظة وصول الكرة داخلها
+            setTimeout(function () {
+              goalBox.classList.add("net-shake");
+            }, 520);
+
+            goals++;
+            goalPill.textContent = `🥅 أهداف: ${goals}`;
+
+            setTimeout(openDancingGoalPage, 920);
+          } else {
+            locked = true;
+            wrongs++;
+            saves++;
+            savePill.textContent = `🧤 تصدي: ${saves}`;
+            btn.classList.add("err-btn");
+
+            playerEl.classList.add("kick-pose");
+            kickBallToTarget("save");
+
+            setTimeout(function () {
+              goalkeeperEl.classList.add("save-dive");
+              // save badge text removed per user request
+              playSaveSound();
+              kickBallToTarget("rebound");
+              playerEl.classList.remove("kick-pose");
+              playerEl.classList.add("fall-pose");
+            }, 280);
+
+            if (wrongs < 2) {
+              setTimeout(function () {
+                btn.classList.remove("err-btn");
+                btn.disabled = true;
+                resetPoses();
+                locked = false;
+              }, 1150);
+            } else {
+              setTimeout(function () {
+                playCry();
+                cryMsg.textContent = `لا بأس يا بطل! الإجابة الصحيحة: ${current.answer}`;
+                cryModal.classList.add("active");
+                cryModal.setAttribute("aria-hidden", "false");
+                setTimeout(function () {
+                  cryModal.classList.remove("active");
+                  cryModal.setAttribute("aria-hidden", "true");
+                  current = nextCard();
+                  wrongs = 0;
+                  locked = false;
+                  renderTurn();
+                }, 1850);
+              }, 950);
+            }
+          }
+        });
+
+        choicesRow.appendChild(btn);
+      });
+    }
+
+    function openPitch() {
+      dedScreen.classList.add("hidden-screen");
+      setTimeout(function () {
+        dedScreen.style.display = "none";
+        shell.classList.add("visible");
+      }, 700);
+    }
+
+    const startBtn = document.getElementById("srStartBtn");
+    if (startBtn) startBtn.addEventListener("click", function(e){ e.stopPropagation(); openPitch(); });
+    dedScreen.addEventListener("click", openPitch);
+
+    function init() {
+      buildInteractiveDedSky();
+      refillDeck();
+      current = nextCard();
+      renderTurn();
+      setTimeout(openPitch, 5500);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  })();
+</script>
+</body>
+</html>
